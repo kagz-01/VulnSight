@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vulnsight-engine
+  labels:
+    app: vulnsight-engine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vulnsight-engine
+  template:
+    metadata:
+      labels:
+        app: vulnsight-engine
+    spec:
+      containers:
+      - name: engine
+        image: vulnsight-engine:latest
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vulnsight-engine
+spec:
+  selector:
+    app: vulnsight-engine
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000

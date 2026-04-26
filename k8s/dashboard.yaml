@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vulnsight-dashboard
+  labels:
+    app: vulnsight-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vulnsight-dashboard
+  template:
+    metadata:
+      labels:
+        app: vulnsight-dashboard
+    spec:
+      containers:
+      - name: dashboard
+        image: vulnsight-dashboard:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: ENGINE_URL
+          value: "http://vulnsight-engine:8000"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vulnsight-dashboard
+spec:
+  selector:
+    app: vulnsight-dashboard
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
+  type: LoadBalancer

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+tree-sitter
+tree-sitter-java
+tree-sitter-go
+xgboost
+torch
+numpy
+pandas
